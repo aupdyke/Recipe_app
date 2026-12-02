@@ -1,0 +1,28 @@
+[Unit]
+Description=PIXELFRAME LED display (API + playback engine)
+Documentation=file:///opt/pixelframe/README.md
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+# Starts as root so rpi-rgb-led-matrix can access the GPIO / PWM hardware,
+# then the library drops to the user in PIXELFRAME_MATRIX_DROP_PRIVILEGES_USER
+# before any data files are touched.
+User=root
+WorkingDirectory=/opt/pixelframe/backend
+EnvironmentFile=/etc/pixelframe/pixelframe.env
+ExecStart=/opt/pixelframe/backend/.venv/bin/python -m pixelframe
+Restart=on-failure
+RestartSec=3
+# uvicorn handles SIGTERM gracefully: lifespan shutdown clears the panel.
+KillSignal=SIGTERM
+TimeoutStopSec=15
+# Keep the Pi Zero 2 W responsive even if something misbehaves.
+MemoryMax=320M
+Nice=-5
+# Keep the panel refresh thread off the core the kernel uses for USB/Wi-Fi IRQs.
+CPUAffinity=1 2 3
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,18 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "pixelframe",
+      "runtimeExecutable": "C:/Users/aidan/Recipe_app/backend/.venv/Scripts/python.exe",
+      "runtimeArgs": ["-m", "pixelframe"],
+      "cwd": "backend",
+      "port": 8000
+    },
+    {
+      "name": "pixelframe-frontend-dev",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["run", "dev", "--prefix", "frontend"],
+      "port": 5173
+    }
+  ]
+}

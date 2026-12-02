@@ -1,0 +1,4 @@
+-r requirements.txt
+pytest>=8
+# Provides a static FFmpeg binary when ffmpeg is not installed system-wide.
+imageio-ffmpeg>=0.5
